@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <title>LinkShort — URL Shortener</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"> <span class="brand-mark">↗</span> LinkShort</a>
+      <span class="status"><i></i> Simple. Fast. Permanent.</span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">YOUR LINKS, SIMPLIFIED</div>
+      <h1>Make long links<br><span>short and shareable.</span></h1>
+      <p class="subtitle">Turn lengthy URLs into clean links that stay active until you delete them.</p>
+      <form id="shorten-form" class="shorten-card">
+        <label for="long-url">Paste your long URL</label>
+        <div class="input-row">
+          <input id="long-url" type="url" placeholder="https://example.com/your/very/long/link" required>
+          <button id="submit-btn" type="submit">Shorten URL <span>→</span></button>
+        </div>
+        <p class="hint">Only valid HTTP and HTTPS links are accepted.</p>
+        <div id="result" class="result hidden" aria-live="polite">
+          <div><small>YOUR SHORT LINK</small><a id="short-link" href="#" target="_blank" rel="noopener"></a></div>
+          <button id="copy-btn" type="button" class="copy-btn">Copy</button>
+        </div>
+        <p id="message" class="message" role="status"></p>
+      </form>
+    </section>
+    <section class="history-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">YOUR COLLECTION</div><h2>Recent links</h2></div>
+        <button id="refresh-btn" class="refresh-btn" type="button">↻ Refresh</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>SHORT LINK</th><th>ORIGINAL URL</th><th>CREATED</th><th></th></tr></thead>
+          <tbody id="url-list"><tr><td colspan="4" class="empty">Loading links…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="footnote">Links are stored in your MySQL database and do not expire automatically.</p>
+    </section>
+    <footer>LinkShort <span>•</span> Built for simple, reliable sharing</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
